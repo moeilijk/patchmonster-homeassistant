@@ -12,7 +12,9 @@ No backup is made before an update, and an update cannot be undone from PatchMon
 
 ## Installing
 
-1. In PatchMonster, add a host and keep its API ID and API key. The shell commands PatchMonster shows for a new host do not work on Home Assistant OS.
+1. In PatchMonster, add a host, or open the host you already added. Press "Deploy Agent" if "Host Setup" does not open by itself. The shell commands shown there do not work on Home Assistant OS; you only take three values from that window:
+   - tab "API Credentials": press "Regenerate", then copy the API ID and the API key. They are shown only once.
+   - tab "Quick Install", only for a server with a self-signed certificate: the TLS pin is the `sha256//...` after `--pinnedpubkey` in the command.
 2. In Home Assistant, which calls add-ons "apps", open the App store, choose "Repositories" and add `https://github.com/moeilijk/patchmonster-homeassistant`.
 3. Install "PatchMonster agent".
 4. Fill in the configuration and start the add-on.
@@ -32,7 +34,7 @@ At the first start the add-on downloads the agent from your PatchMonster server 
 
 ### tls_pin
 
-A PatchMonster server without a certificate of your own uses a self-signed one. No certificate authority vouches for it, so the add-on cannot verify it and does not connect. `tls_pin` tells the add-on which key belongs to your server; it then accepts that key and no other. PatchMonster shows the pin with the host's credentials.
+A PatchMonster server without a certificate of your own uses a self-signed one. No certificate authority vouches for it, so the add-on cannot verify it and does not connect. `tls_pin` tells the add-on which key belongs to your server; it then accepts that key and no other. Step 1 says where PatchMonster shows the pin.
 
 For such a server, set `server_url` to `https://...` and fill in `tls_pin`. A certificate that the add-on can verify needs no pin.
 

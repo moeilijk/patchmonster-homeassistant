@@ -19,6 +19,6 @@ configuration:
   tls_pin:
     name: Server key (TLS pin)
     description: >-
-      sha256//... as PatchMonster shows it with the host's credentials. With it
+      sha256//... from the install command in PatchMonster, after --pinnedpubkey. With it
       the server_url starts with https:// and only that server key is trusted.
       Needed for a server with a self-signed certificate.
