@@ -17,7 +17,7 @@ No backup is made before an update, and an update cannot be undone from PatchMon
    - tab "Quick Install", only for a server with a self-signed certificate: the TLS pin is the `sha256//...` after `--pinnedpubkey` in the command.
 2. In Home Assistant, which calls add-ons "apps", open the App store, choose "Repositories" and add `https://github.com/moeilijk/patchmonster-homeassistant`.
 3. Install "PatchMonster agent".
-4. Fill in the configuration and start the add-on.
+4. Fill in the configuration and start the add-on. The field for the TLS pin is hidden until you turn on "Show unused optional configuration options". Without the pin, the log of a server with a self-signed certificate shows `curl: (60) ... self-signed certificate`.
 
 At the first start the add-on downloads the agent from your PatchMonster server and checks its SHA-256. Later the agent updates itself from that server. The add-on itself is not listed among the updates in PatchMonster; update it in Home Assistant.
 
