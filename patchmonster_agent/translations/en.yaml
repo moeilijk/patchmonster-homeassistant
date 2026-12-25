@@ -1,0 +1,24 @@
+configuration:
+  server_url:
+    name: PatchMonster server
+    description: Address of the server, for example http://patchmonster.lan:3000
+  api_id:
+    name: API ID
+    description: From the host in PatchMonster
+  api_key:
+    name: API key
+    description: From the host in PatchMonster
+  remote_actions:
+    name: Remote actions
+    description: >-
+      Lets PatchMonster install updates and reboot this machine. PatchMonster
+      makes no backup and cannot undo an update. Turned off, the agent only reports.
+  skip_ssl_verify:
+    name: Do not check the server's certificate
+    description: Only for a server with a certificate that cannot be checked
+  tls_pin:
+    name: Server key (TLS pin)
+    description: >-
+      sha256//... as PatchMonster shows it with the host's credentials. With it
+      the server_url starts with https:// and only that server key is trusted.
+      Left empty with an http:// address, the agent moves to HTTPS by itself.
