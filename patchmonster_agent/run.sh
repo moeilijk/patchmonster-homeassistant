@@ -6,16 +6,26 @@ set -u
 
 OPTIONS=/data/options.json
 CONFIG=/data/config.yml
-AGENT=/data/bin/patchmon-agent
+AGENT=/data/bin/patchmonster-agent
 
 log() { echo "[patchmonster-addon] $*"; }
 option() { jq -r --arg name "$1" '.[$name] // empty' "$OPTIONS"; }
 
 umask 077
 mkdir -p /data/bin
-# The agent's default paths are under /etc/patchmon; the image keeps nothing.
-rm -rf /etc/patchmon
-ln -s /data /etc/patchmon
+# An agent fetched under the old name keeps running under the new one.
+if [ -x /data/bin/patchmon-agent ] && [ ! -e "$AGENT" ]; then mv /data/bin/patchmon-agent "$AGENT"; fi
+# Files and paths that still carry the old name get the new one.
+if [ -f "$CONFIG" ]; then
+    sed -i -e 's#/etc/patchmon/#/etc/patchmonster/#g' -e 's#patchmon-agent\.log#patchmonster-agent.log#g' "$CONFIG"
+fi
+for old in /data/logs/patchmon-agent*; do
+    [ -e "$old" ] && mv -n "$old" "/data/logs/patchmonster-agent${old#/data/logs/patchmon-agent}"
+done
+rm -f /data/bin/patchmon-agent.backup.*
+# The agent's default paths are under /etc/patchmonster; the image keeps nothing.
+rm -rf /etc/patchmonster
+ln -s /data /etc/patchmonster
 
 child=
 trap 'if [ -n "$child" ]; then kill -TERM "$child" 2>/dev/null; wait "$child"; fi; exit 0' TERM INT

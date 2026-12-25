@@ -8,7 +8,7 @@ No backup is made before an update, and an update cannot be undone from PatchMon
 
 - Home Assistant with Supervisor 2026.12.0 or later.
 - amd64 or aarch64.
-- A PatchMonster server, version 0.1.4 or later. The address the add-on uses has to be listed in the server's `CORS_ORIGIN`.
+- A PatchMonster server, version 0.2.0 or later. The address the add-on uses has to be listed in the server's `CORS_ORIGIN`.
 
 ## Installing
 
