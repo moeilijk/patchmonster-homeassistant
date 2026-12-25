@@ -1,7 +1,7 @@
 configuration:
   server_url:
     name: PatchMonster server
-    description: Address of the server, for example http://patchmonster.lan:3000
+    description: Address of the server, for example https://patchmonster.lan:3000
   api_id:
     name: API ID
     description: From the host in PatchMonster
@@ -21,4 +21,4 @@ configuration:
     description: >-
       sha256//... as PatchMonster shows it with the host's credentials. With it
       the server_url starts with https:// and only that server key is trusted.
-      Left empty with an http:// address, the agent moves to HTTPS by itself.
+      Needed for a server with a self-signed certificate.
