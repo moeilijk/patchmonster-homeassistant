@@ -41,7 +41,7 @@ pause() {
 # when it has the hash the server names. The credentials go to curl on stdin,
 # so they are in no command line.
 download() {
-    local server arch tls=() headers info hash pin saved
+    local server arch tls=() headers info hash pin saved status
     server=$(option server_url)
     server=${server%/}
     case "$server" in
@@ -62,10 +62,16 @@ download() {
     [ -n "$pin" ] && tls=(--insecure --pinnedpubkey "$pin${saved:+;$saved}")
     headers=$(printf 'X-API-ID: %s\nX-API-KEY: %s\n' "$(option api_id)" "$(option api_key)")
 
-    if ! info=$(curl --silent --show-error --fail-with-body "${tls[@]}" --max-time 60 -H @- \
-        "$server/api/v1/hosts/agent/version?arch=$arch&os=linux" <<<"$headers"); then
+    info=$(curl --silent --show-error --fail-with-body "${tls[@]}" --max-time 60 -H @- \
+        "$server/api/v1/hosts/agent/version?arch=$arch&os=linux" <<<"$headers")
+    status=$?
+    if [ "$status" -ne 0 ]; then
         # What the server says, such as that its address is not the configured one.
         [ -n "$info" ] && log "the server answered: ${info:0:300}"
+        # 60: curl cannot verify the certificate.
+        if [ "$status" -eq 60 ] && [ -z "$pin" ]; then
+            log "the server has its own certificate: fill in tls_pin. Home Assistant shows that field under \"Show unused optional configuration options\"; the pin is the sha256//... after --pinnedpubkey in PatchMonster's install command"
+        fi
         return 1
     fi
     hash=$(jq -r '.hash // empty' <<<"$info")
