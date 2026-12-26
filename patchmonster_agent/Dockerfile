@@ -4,7 +4,7 @@ COPY run.sh /run.sh
 RUN chmod 0755 /run.sh
 
 LABEL \
-    io.hass.version="0.2.1" \
+    io.hass.version="0.3.0" \
     io.hass.type="app" \
     io.hass.arch="aarch64|amd64"
 
