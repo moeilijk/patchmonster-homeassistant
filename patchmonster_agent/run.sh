@@ -53,7 +53,6 @@ download() {
         aarch64) arch=arm64 ;;
         *) log "no agent for $(uname -m)"; return 1 ;;
     esac
-    [ "$(option skip_ssl_verify)" = "true" ] && tls=(--insecure)
     # A server with its own certificate is trusted by its key and nothing else.
     # The server replaces that key now and then; the agent writes the new pin
     # to config.yml, so both are accepted.

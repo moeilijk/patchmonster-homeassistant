@@ -1,6 +1,6 @@
 # PatchMonster's agent as a Home Assistant add-on. See the README.
 name: PatchMonster agent
-version: "0.3.2"
+version: "0.4.0"
 slug: patchmonster_agent
 description: Reports updates of Home Assistant to a PatchMonster server and installs them from there.
 arch:
@@ -21,11 +21,9 @@ options:
   api_id: null
   api_key: null
   remote_actions: true
-  skip_ssl_verify: false
 schema:
   server_url: url
   api_id: str
   api_key: password
   remote_actions: bool
-  skip_ssl_verify: bool
   tls_pin: str?

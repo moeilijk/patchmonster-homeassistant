@@ -13,9 +13,6 @@ configuration:
     description: >-
       Lets PatchMonster install updates and reboot this machine. PatchMonster
       makes no backup and cannot undo an update. Turned off, the agent only reports.
-  skip_ssl_verify:
-    name: Do not check the server's certificate
-    description: Only for a server with a certificate that cannot be checked
   tls_pin:
     name: Server key (TLS pin)
     description: >-

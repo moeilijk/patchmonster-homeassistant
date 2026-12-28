@@ -28,7 +28,6 @@ At the first start the add-on downloads the agent from your PatchMonster server 
 | `api_key` | API key of the host |
 | `tls_pin` | Optional. The server's key, `sha256//...` |
 | `remote_actions` | On by default. Turned off, the agent only reports |
-| `skip_ssl_verify` | Off by default. Turned on, the server's certificate is not checked |
 
 ### tls_pin
 
