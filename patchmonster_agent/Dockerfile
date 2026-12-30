@@ -1,10 +1,10 @@
-FROM ghcr.io/home-assistant/base:3.24-2026.11.1
+FROM ghcr.io/home-assistant/base:3.25-2026.12.0
 
 COPY run.sh /run.sh
 RUN chmod 0755 /run.sh
 
 LABEL \
-    io.hass.version="0.4.2" \
+    io.hass.version="0.4.3" \
     io.hass.type="app" \
     io.hass.arch="aarch64|amd64"
 
