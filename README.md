@@ -4,6 +4,8 @@ The add-on "PatchMonster agent" reports the Supervisor, Core, the OS, plugins an
 
 No backup is made before an update, and an update cannot be undone from PatchMonster.
 
+PatchMonster itself is described at [patchmonster.nl](https://patchmonster.nl); its source code is at [github.com/moeilijk/patchmonster](https://github.com/moeilijk/patchmonster).
+
 ## Requirements
 
 - Home Assistant with Supervisor 2026.12.0 or later.
